@@ -1,0 +1,14 @@
+{
+  "excludedDirectories": [
+    ".template",
+    "contributing",
+    "guide",
+    "license"
+
+  ],
+  "excludedFiles": [
+    "index.md"
+  ],
+  "excludedRelativePaths": [],
+  "excludeTitleOnlyNamingFiles": true
+}

@@ -1,0 +1,15 @@
+{
+  "name": "md-review-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local server for browsing and rating tlroadmap markdown files",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "marked": "^15.0.12"
+  }
+}
