@@ -152,11 +152,36 @@ ul {
   text-decoration: underline;
 }
 
+.file-row.rating-1 .file-link,
+.file-row.rating-2 .file-link {
+  color: #ffffff;
+}
+
+.file-row.rating-1 .file-link:hover,
+.file-row.rating-2 .file-link:hover {
+  color: #f7f7f7;
+}
+
 .rating-select {
   min-width: 88px;
   padding: 4px 6px;
   border: 1px solid #d0d0d0;
   border-radius: 6px;
+  color: #1f1f1f;
+  background: #ffffff;
+}
+
+.file-row.rating-1 .rating-select,
+.file-row.rating-2 .rating-select {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.file-row.rating-1 .rating-select option,
+.file-row.rating-2 .rating-select option {
+  color: #1f1f1f;
+  background: #ffffff;
 }
 
 .rating-1 {

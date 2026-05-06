@@ -78,6 +78,11 @@ function buildFolderProgressScale(stats) {
 }
 
 function applyDirectoryProgress(row, stats) {
+  const existingScale = row.querySelector(".folder-progress-scale");
+  if (existingScale) {
+    existingScale.remove();
+  }
+
   row.classList.remove(
     "folder-solid-0",
     "folder-solid-1",
@@ -98,6 +103,46 @@ function applyDirectoryProgress(row, stats) {
   }
 
   row.appendChild(buildFolderProgressScale(stats));
+}
+
+function computeStatsFromDirectoryList(listElement) {
+  const directoryStats = createEmptyStats();
+  const childItems = Array.from(listElement.children).filter((el) => el.tagName === "LI");
+
+  childItems.forEach((item) => {
+    const fileRow = item.querySelector(":scope > .file-row");
+    if (fileRow) {
+      const filePath = fileRow.dataset.filePath;
+      directoryStats.total += 1;
+      directoryStats.counts[ratings[filePath] || 0] += 1;
+      return;
+    }
+
+    const nestedBranch = item.querySelector(":scope > .directory-branch");
+    const directoryRow = item.querySelector(":scope > .directory-row");
+    if (!nestedBranch || !directoryRow) {
+      return;
+    }
+
+    const childStats = computeStatsFromDirectoryList(nestedBranch);
+    applyDirectoryProgress(directoryRow, childStats);
+    mergeStats(directoryStats, childStats);
+  });
+
+  return directoryStats;
+}
+
+function refreshDirectoryProgress() {
+  if (!treeContainer) {
+    return;
+  }
+
+  const rootList = treeContainer.querySelector("ul");
+  if (!rootList) {
+    return;
+  }
+
+  computeStatsFromDirectoryList(rootList);
 }
 
 function createRatingSelect(filePath, initialValue, rowElement) {
@@ -133,6 +178,7 @@ function createRatingSelect(filePath, initialValue, rowElement) {
       }
 
       applyRowRatingClass(rowElement, nextValue);
+      refreshDirectoryProgress();
     } catch (error) {
       alert(`Не удалось сохранить оценку: ${error.message}`);
       select.value = previousValue ? String(previousValue) : "";
@@ -220,6 +266,7 @@ function renderNode(node, parentElement, nodePath = "") {
   const li = document.createElement("li");
   const row = document.createElement("div");
   row.className = "file-row";
+  row.dataset.filePath = node.path;
 
   const link = document.createElement("a");
   link.className = "file-link";
